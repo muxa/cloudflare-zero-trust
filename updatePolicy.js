@@ -2,12 +2,10 @@
 
 const https = require('https');
 const dns = require('dns').promises;
-const { promisify } = require('util');
 
 // Configuration
 const CLOUDFLARE_API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const CLOUDFLARE_ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
-const CLOUDFLARE_API_BASE = 'https://api.cloudflare.com/client/v4';
 
 /**
  * Make HTTPS request to Cloudflare API
