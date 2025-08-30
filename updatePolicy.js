@@ -192,12 +192,20 @@ async function main() {
         console.log(`Fetched policy ${policyId} successfully.`);
         
         // Step 3: Update policy with new IP
-        console.log('Updating IP in policy...');
         const updatedPolicy = updatePolicyIp(currentPolicy, resolvedIp);
         
-        // Step 4: Send updated policy to Cloudflare
-        await updatePolicy(policyId, updatedPolicy);
-        console.log('Policy updated successfully.');
+        // Step 4: Check if policy actually changed
+        const currentPolicyJson = JSON.stringify(currentPolicy, null, 2);
+        const updatedPolicyJson = JSON.stringify(updatedPolicy, null, 2);
+        
+        if (currentPolicyJson === updatedPolicyJson) {
+            console.log('No changes detected. Policy is already up to date.');
+        } else {
+            // Step 5: Send updated policy to Cloudflare
+            console.log('Updating IP in policy...');
+            await updatePolicy(policyId, updatedPolicy);
+            console.log('Policy updated successfully.');
+        }
         
     } catch (error) {
         console.error(`Error: ${error.message}`);
