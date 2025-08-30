@@ -121,8 +121,13 @@ function updatePolicyIp(policy, newIp) {
     // Look for IP conditions in include array
     if (updatedPolicy.include && Array.isArray(updatedPolicy.include)) {
         for (let condition of updatedPolicy.include) {
-            if (condition.ip && condition.ip.ip && Array.isArray(condition.ip.ip)) {
-                condition.ip.ip = [`${newIp}/32`];
+            if (condition.ip && condition.ip.ip) {
+                // Handle both string and array cases
+                if (typeof condition.ip.ip === 'string') {
+                    condition.ip.ip = `${newIp}/32`;
+                } else if (Array.isArray(condition.ip.ip)) {
+                    condition.ip.ip = [`${newIp}/32`];
+                }
                 return updatedPolicy;
             }
         }
@@ -131,8 +136,13 @@ function updatePolicyIp(policy, newIp) {
     // Look for IP conditions in exclude array
     if (updatedPolicy.exclude && Array.isArray(updatedPolicy.exclude)) {
         for (let condition of updatedPolicy.exclude) {
-            if (condition.ip && condition.ip.ip && Array.isArray(condition.ip.ip)) {
-                condition.ip.ip = [`${newIp}/32`];
+            if (condition.ip && condition.ip.ip) {
+                // Handle both string and array cases
+                if (typeof condition.ip.ip === 'string') {
+                    condition.ip.ip = `${newIp}/32`;
+                } else if (Array.isArray(condition.ip.ip)) {
+                    condition.ip.ip = [`${newIp}/32`];
+                }
                 return updatedPolicy;
             }
         }
